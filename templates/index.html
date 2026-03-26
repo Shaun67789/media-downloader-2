@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexux Downloader - Advanced Media Fetching</title>
+    <meta name="description" content="A powerful, seamless multi-platform media downloader.">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+
+    <div class="glass-nav">
+        <div class="logo">Nexux <span>Downloader</span></div>
+        <div class="nav-links">
+            <a href="#" onclick="switchTab('downloader')">Downloader</a>
+            <a href="#" onclick="switchTab('api-docs')">API Docs</a>
+        </div>
+    </div>
+
+    <main class="container">
+        <!-- Downloader View -->
+        <section id="view-downloader" class="view active">
+            <div class="hero-text">
+                <h1>Download The Internet <br><span class="gradient-text">In One Click.</span></h1>
+                <p>Support for YouTube, Instagram Reels, Twitter, TikTok, and 1000+ more platforms.</p>
+            </div>
+
+            <div class="glass-card main-card">
+                <form id="download-form" class="download-form">
+                    <div class="input-group">
+                        <input type="url" id="media-url" placeholder="Paste your link here (e.g., youtube.com/watch...)" required autocomplete="off">
+                        <button type="submit" class="btn primary-btn" id="dl-btn">
+                            <span class="btn-text">Download</span>
+                            <div class="loader hidden" id="dl-loader"></div>
+                        </button>
+                    </div>
+                </form>
+                
+                <div id="result-box" class="result-box hidden">
+                    <p id="result-title" class="result-title"></p>
+                    <a id="result-link" href="#" class="btn action-btn hidden">Save File</a>
+                    <p id="result-error" class="error-msg hidden"></p>
+                </div>
+            </div>
+            
+            <div class="platform-badges">
+                <span class="badge">YouTube (Shorts/Videos)</span>
+                <span class="badge">Instagram (Reels/Posts)</span>
+                <span class="badge">Advanced Engine</span>
+            </div>
+        </section>
+
+        <!-- API Docs View -->
+        <section id="view-api-docs" class="view hidden">
+            <div class="glass-card api-card">
+                <h2>API Integrations</h2>
+                <p>Use our robust downloading engine in your own applications.</p>
+                <div class="api-endpoints">
+                    <div class="endpoint">
+                        <span class="method">POST</span>
+                        <span class="path">/api/v1/download</span>
+                    </div>
+                    <p>Provide a JSON body with <code>url</code> and optional <code>api_key</code>.</p>
+                </div>
+
+                <div class="code-examples">
+                    <div class="tab-headers">
+                        <button class="tab-btn active" onclick="showCode('python')">Python</button>
+                        <button class="tab-btn" onclick="showCode('node')">Node.js</button>
+                        <button class="tab-btn" onclick="showCode('curl')">cURL</button>
+                    </div>
+                    
+                    <div class="code-block" id="code-python">
+<pre><code>import requests
+
+url = "http://yourdomain.com/api/v1/download"
+data = {
+    "url": "https://youtube.com/watch?v=...",
+    "api_key": "YOUR_API_KEY"
+}
+response = requests.post(url, json=data)
+print(response.json())</code></pre>
+                    </div>
+
+                    <div class="code-block hidden" id="code-node">
+<pre><code>fetch('http://yourdomain.com/api/v1/download', {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({
+    url: 'https://youtube.com/watch?v=...',
+    api_key: 'YOUR_API_KEY'
+  })
+}).then(res => res.json()).then(console.log);</code></pre>
+                    </div>
+
+                    <div class="code-block hidden" id="code-curl">
+<pre><code>curl -X POST http://yourdomain.com/api/v1/download \
+-H "Content-Type: application/json" \
+-d '{"url":"https://youtube.com/watch?v=...", "api_key":"YOUR_API_KEY"}'</code></pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Admin View (Protected via Frontend Router logic #admin) -->
+        <section id="view-admin" class="view hidden">
+            <div class="glass-card admin-login" id="admin-login-box">
+                <h2>Admin Dashboard</h2>
+                <p>Enter password to manage system.</p>
+                <input type="password" id="admin-pwd" placeholder="Password" class="admin-input">
+                <button class="btn secondary-btn" onclick="loginAdmin()">Access Dashboard</button>
+                <p id="admin-error" class="error-msg hidden"></p>
+            </div>
+
+            <div class="admin-dashboard hidden" id="admin-dashboard">
+                <h2>System Overview</h2>
+                <div class="stats-grid">
+                    <div class="stat-box">
+                        <h3 id="stat-downloads">0</h3>
+                        <p>Total Downloads</p>
+                    </div>
+                    <div class="stat-box">
+                        <h3 id="stat-requests">0</h3>
+                        <p>API Requests</p>
+                    </div>
+                    <div class="stat-box">
+                        <h3 id="stat-kb">0 MB</h3>
+                        <p>Bandwidth Used</p>
+                    </div>
+                </div>
+                
+                <h2 style="margin-top: 2rem;">API Keys</h2>
+                <div class="glass-card">
+                    <div class="create-key-group">
+                        <input type="text" id="new-key-name" placeholder="Client Name">
+                        <input type="number" id="new-key-limit" placeholder="Req Limit (0 for unlim)">
+                        <button class="btn action-btn" onclick="createAdminKey()">Create Key</button>
+                    </div>
+                    <div class="keys-list" id="keys-list">
+                        <!-- Keys render here dynamically -->
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="/static/main.js"></script>
+</body>
+</html>
